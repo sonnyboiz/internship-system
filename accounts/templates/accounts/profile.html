@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 40px;
+      }
+
+      .profile-container {
+        max-width: 500px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      .profile-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .label {
+        font-weight: bold;
+        color: #555;
+      }
+
+      .value {
+        color: #222;
+      }
+
+      .back-link {
+        display: block;
+        margin-top: 25px;
+        text-align: center;
+        text-decoration: none;
+        color: #2563eb;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="profile-container">
+      <h1>My Profile</h1>
+
+      <div class="profile-item">
+        <span class="label">Username:</span>
+        <span class="value">{{ user.username }}</span>
+      </div>
+
+      <div class="profile-item">
+        <span class="label">Email:</span>
+        <span class="value">{{ user.email|default:"Not provided" }}</span>
+      </div>
+
+      <div class="profile-item">
+        <span class="label">Student ID:</span>
+        <span class="value">{{ user.student_id|default:"Not provided" }}</span>
+      </div>
+
+      <div class="profile-item">
+        <span class="label">Faculty:</span>
+        <span class="value">{{ user.faculty|default:"Not provided" }}</span>
+      </div>
+
+      <div class="profile-item">
+        <span class="label">Assigned Role:</span>
+
+        {% for role in roles %}
+        <span class="value">{{ role }}</span>
+        {% if not forloop.last %}, {% endif %} {% endfor %}
+      </div>
+
+      <a href="{% url 'dashboard' %}" class="back-link"> Back to Dashboard </a>
+    </div>
+  </body>
+</html>
